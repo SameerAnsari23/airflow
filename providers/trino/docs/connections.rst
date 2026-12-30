@@ -52,11 +52,15 @@ Extra (optional, connection parameters)
 
     * ``jwt__token`` - If jwt authentication should be used, the value of token is given via this parameter.
     * ``jwt__file``  - If jwt authentication should be used, the location on disk for the file containing the jwt token.
-    * ``certs__client_cert_path``, ``certs__client_key_path``- If certificate authentication should be used, the path to the client certificate and key is given via these parameters.
+    * ``certs__client_cert_path``, ``certs__client_key_path`` - Paths to the client certificate and
+      private key used for certificate authentication.
     * ``kerberos__service_name``, ``kerberos__config``, ``kerberos__mutual_authentication``, ``kerberos__force_preemptive``, ``kerberos__hostname_override``, ``kerberos__sanitize_mutual_error_response``, ``kerberos__principal``, ``kerberos__delegate``, ``kerberos__ca_bundle`` - These parameters can be set when enabling ``kerberos`` authentication.
-    * ``session_properties`` - JSON dictionary which allows to set session_properties. Example: ``{'session_properties':{'scale_writers':true,'task_writer_count:1'}}``
-    * ``client_tags`` - List of comma separated tags. Example ``{'client_tags':['sales','cluster1']}```
-    * ``timezone`` - The time zone for the session can be explicitly set using the IANA time zone name. Example: ``{'timezone':'Asia/Jerusalem'}``.
+    * ``session_properties`` - A JSON object containing Trino session properties.
+      Example: ``{"session_properties": {"scale_writers": "true", "task_writer_count": "1"}}``.
+    * ``client_tags`` - A list of tags for the Trino client.
+      Example: ``{"client_tags": ["sales", "cluster1"]}``.
+    * ``timezone`` - The IANA time zone name for the session.
+      Example: ``{"timezone": "Asia/Jerusalem"}``.
     * ``extra_credential`` - List of key-value string pairs which are passed to the Trino connector. It can also be given as a string holding that list as JSON, which is how the connection form stores it. For more information, refer to the Trino client protocol doc page here: https://trino.io/docs/current/develop/client-protocol.html
     * ``roles`` - Mapping of catalog names to their corresponding Trino authorization role. For more information, refer to the Trino Python client docs here: https://github.com/trinodb/trino-python-client?tab=readme-ov-file#roles
     * ``allow_insecure_auth`` - Boolean (default ``false``) that allows authentication over plain HTTP. Starting with ``trino`` 0.339.0, the client refuses to send credentials when ``protocol`` is ``http``. Requires ``trino>=0.340.0``. The Trino coordinator must also accept the request as secure, for example by setting ``http-server.process-forwarded=true`` behind a sidecar or proxy that sends ``X-Forwarded-Proto: https``; ``http-server.authentication.allow-insecure-over-http=true`` alone still rejects passwords sent over HTTP. See the warning below before enabling it.

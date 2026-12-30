@@ -353,7 +353,7 @@ The included file can also use Jinja templates which can be useful in case of ``
 Additionally you can use ``job_id`` parameter of
 :class:`~airflow.providers.google.cloud.operators.bigquery.BigQueryInsertJobOperator` to improve
 idempotency. If this parameter is not passed then uuid will be used as ``job_id``. If provided then
-operator will try to submit a new job with this ``job_id```. If there's already a job with such ``job_id``
+operator will try to submit a new job with this ``job_id``. If there's already a job with such ``job_id``
 then it will reattach to the existing job.
 
 Also for all this action you can use operator in the deferrable mode:

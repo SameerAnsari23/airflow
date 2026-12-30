@@ -49,7 +49,7 @@ For parameter definition, take a look at :class:`~airflow.providers.apache.pinot
 Reference
 ^^^^^^^^^
 
-For more information, please see the documentation at ``Apache Pinot improvements for PinotAdminHook<https://pinot.apache.org/>``
+For more information, see the `Apache Pinot website <https://pinot.apache.org/>`__.
 
 PinotDbApiHook
 --------------
@@ -70,4 +70,4 @@ For parameter definition, take a look at :class:`~airflow.providers.apache.pinot
 Reference
 ^^^^^^^^^
 
-For more information, please see the documentation at ``Pinot documentation on querying data <https://docs.pinot.apache.org/users/api/querying-pinot-using-standard-sql>``
+For more information, see the `Apache Pinot Query API documentation <https://docs.pinot.apache.org/reference/api-reference/query-api>`__.

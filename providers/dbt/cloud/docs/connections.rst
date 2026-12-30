@@ -109,7 +109,8 @@ For example, to add a connection with the connection ID of "dbt_cloud_default":
 
         export AIRFLOW_CONN_DBT_CLOUD_DEFAULT='dbt-cloud://:api_token@'
 
-    When specifying a Tenant domain, be sure to follow the Access URL pattern in the table [here](https://docs.getdbt.com/docs/cloud/about-cloud/access-regions-ip-addresses)
+    When specifying a tenant domain, follow the Access URL pattern in the
+    `dbt documentation on access regions and IP addresses <https://docs.getdbt.com/docs/platform/about-platform/access-regions-ip-addresses>`__.
 
     .. code-block:: bash
 
